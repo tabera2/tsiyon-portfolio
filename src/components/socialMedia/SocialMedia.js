@@ -1,5 +1,6 @@
 import React from "react";
 import "./SocialMedia.scss";
+import AnimatedSocialLink from "./AnimatedSocialLink";
 import {socialMediaLinks} from "../../portfolio";
 
 export default function socialMedia() {
@@ -8,38 +9,30 @@ export default function socialMedia() {
   }
   return (
     <div className="social-media-div">
-      {socialMediaLinks.github ? (
-        <a
-          href={socialMediaLinks.github}
-          className="icon-button github"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i className="fab fa-github"></i>
-          <span></span>
-        </a>
-      ) : null}
-
-      {socialMediaLinks.linkedin ? (
+      {socialMediaLinks.github && (
+        <AnimatedSocialLink platform="GitHub" href={socialMediaLinks.github} />
+      )}
+      {socialMediaLinks.linkedin && (
         <a
           href={socialMediaLinks.linkedin}
           className="icon-button linkedin"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="LinkedIn"
         >
-          <i className="fab fa-linkedin-in"></i>
-          <span></span>
+          <i className="fab fa-linkedin-in" aria-hidden="true" />
         </a>
-      ) : null}
+      )}
 
       {socialMediaLinks.gmail ? (
         <a
           href={`mailto:${socialMediaLinks.gmail}`}
           className="icon-button google"
+          aria-label="Email Tsiyon Abera"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <i className="fas fa-envelope"></i>
+          <i className="fas fa-envelope" aria-hidden="true"></i>
           <span></span>
         </a>
       ) : null}

@@ -13,7 +13,7 @@ export default function WorkExperience() {
         <Fade bottom duration={1000} distance="20px">
           <div className="experience-container" id="workExperience">
             <div>
-              <h1 className="experience-heading">Experiences</h1>
+              <h2 className="experience-heading">Experiences</h2>
               <div className="experience-cards-div">
                 {workExperiences.experience.map((card, i) => {
                   return (
@@ -25,6 +25,7 @@ export default function WorkExperience() {
                         desc: card.desc,
                         date: card.date,
                         companylogo: card.companylogo,
+                        bannerColor: card.bannerColor,
                         role: card.role,
                         descBullets: card.descBullets
                       }}

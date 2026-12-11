@@ -1,10 +1,8 @@
 import React, {useContext} from "react";
 import "./Contact.scss";
-import SocialMedia from "../../components/socialMedia/SocialMedia";
-import {illustration, contactInfo} from "../../portfolio";
+import {contactInfo, socialMediaLinks} from "../../portfolio";
+import ContactForm from "./ContactForm";
 import {Fade} from "react-reveal";
-import email from "../../assets/lottie/email";
-import DisplayLottie from "../../components/displayLottie/DisplayLottie";
 import StyleContext from "../../contexts/StyleContext";
 
 export default function Contact() {
@@ -14,7 +12,7 @@ export default function Contact() {
       <div className="main contact-margin-top" id="contact">
         <div className="contact-div-main">
           <div className="contact-header">
-            <h1 className="heading contact-title">{contactInfo.title}</h1>
+            <h2 className="heading contact-title">{contactInfo.title}</h2>
             <p
               className={
                 isDark
@@ -22,46 +20,31 @@ export default function Contact() {
                   : "subTitle contact-subtitle"
               }
             >
-              {contactInfo.subtitle}
-            </p>
-            <div
-              className={
-                isDark ? "dark-mode contact-text-div" : "contact-text-div"
-              }
-            >
-              {contactInfo.number && (
-                <>
-                  <a
-                    className="contact-detail"
-                    href={"tel:" + contactInfo.number}
-                  >
-                    {contactInfo.number}
-                  </a>
-                  <br />
-                  <br />
-                </>
-              )}
-              <a
-                className="contact-detail-email"
-                href={"mailto:" + contactInfo.email_address}
-              >
+              Please contact me directly at{" "}
+              <a href={"mailto:" + contactInfo.email_address}>
                 {contactInfo.email_address}
               </a>
-              <br />
-              <br />
-              <SocialMedia />
-            </div>
-          </div>
-          <div className="contact-image-div">
-            {illustration.animated ? (
-              <DisplayLottie animationData={email} />
-            ) : (
-              <img
-                alt="Man working"
-                src={require("../../assets/images/contactMailDark.svg")}
-              ></img>
+              {socialMediaLinks.linkedin && (
+                <>
+                  {", "}
+                  <a href={socialMediaLinks.linkedin}>connect on LinkedIn</a>
+                </>
+              )}{" "}
+              or drop your info here.
+            </p>
+            {contactInfo.number && (
+              <div className="contact-text-div">
+                <a href={"tel:" + contactInfo.number}>{contactInfo.number}</a>
+              </div>
             )}
+            <ContactForm email={contactInfo.email_address} />
           </div>
+          <img
+            className="contact-profile-photo"
+            alt="Tsiyon Abera"
+            src={require("../../assets/images/contactPortrait.webp")}
+            loading="lazy"
+          />
         </div>
       </div>
     </Fade>

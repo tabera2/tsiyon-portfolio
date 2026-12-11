@@ -3,6 +3,8 @@
 .education-card {
   display: flex;
   flex-direction: row;
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 2rem);
 }
 
 .education-card:hover + .education-card-border {
@@ -42,14 +44,15 @@
 
 .education-roundedimg {
   object-fit: cover;
-  margin-right: 2rem;
-  width: 6rem;
-  height: 6rem;
+  width: 8rem;
+  height: 8rem;
+  flex-shrink: 0;
   box-shadow: 0 0.5rem 1rem $lightBoxShadowDarker;
   border-radius: 50%;
 }
 
 .education-card-right {
+  min-width: 0;
   max-width: 70%;
 }
 
@@ -82,7 +85,6 @@
 
 @media (max-width: 1380px) {
   .education-card {
-    flex-direction: column;
     padding-bottom: 10px;
   }
   .education-card-right {
@@ -103,16 +105,14 @@
     font-size: 16px;
   }
   .education-roundedimg {
-    width: 4rem;
-    height: 4rem;
-    margin-bottom: 0.5rem;
-    margin-right: 0px;
+    width: 7rem;
+    height: 7rem;
   }
 }
 
 @media (max-width: 768px) {
   .education-card {
-    text-align: center;
+    text-align: left;
   }
   .education-card-right {
     max-width: 100%;
@@ -121,14 +121,10 @@
     width: 100%;
   }
   .education-roundedimg {
-    margin-top: 10px;
-    width: 4rem;
-    height: 4rem;
-    margin-bottom: 1rem;
-    margin-right: 0;
+    width: clamp(4rem, 14vw, 7rem);
+    height: clamp(4rem, 14vw, 7rem);
   }
   .education-text-bullets > ul {
-    max-width: 80%;
-    margin: auto;
+    padding-left: 1.25rem;
   }
 }

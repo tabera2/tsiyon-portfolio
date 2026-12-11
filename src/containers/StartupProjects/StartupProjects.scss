@@ -64,7 +64,7 @@
   gap: 1rem 1rem;
 }
 
-.project-card-footer span.project-tag {
+.project-card-footer a.project-tag {
   background: $buttonColor;
   color: $lightBackground3;
   vertical-align: middle;
@@ -72,6 +72,7 @@
   border-radius: 4px;
   display: inline-flex;
   font-size: 0.75rem;
+  text-decoration: none;
   height: 2em;
   justify-content: center;
   white-space: nowrap;
@@ -87,4 +88,12 @@
     font-size: 16px;
     text-align: center;
   }
+}
+
+.project-preview-image {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
 }

@@ -19,11 +19,18 @@ export default function AchievementCard({cardInfo, isDark}) {
           alt={cardInfo.imageAlt || "Card Thumbnail"}
           className="card-image"
         ></img>
+        {cardInfo.badgeImage && (
+          <img
+            className="certificate-badge"
+            src={cardInfo.badgeImage}
+            alt={cardInfo.badgeAlt}
+          />
+        )}
       </div>
       <div className="certificate-detail-div">
-        <h5 className={isDark ? "dark-mode card-title" : "card-title"}>
+        <h3 className={isDark ? "dark-mode card-title" : "card-title"}>
           {cardInfo.title}
-        </h5>
+        </h3>
         <p className={isDark ? "dark-mode card-subtitle" : "card-subtitle"}>
           {cardInfo.description}
         </p>

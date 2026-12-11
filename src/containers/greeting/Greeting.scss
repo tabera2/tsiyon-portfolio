@@ -36,10 +36,8 @@
 
 .button-greeting-div {
   display: flex;
+  flex-wrap: wrap;
   margin-top: 40px;
-}
-.download-link-button {
-  text-decoration: none;
 }
 
 .greeting-text {

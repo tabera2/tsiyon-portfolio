@@ -15,7 +15,11 @@ export default class DisplayLottie extends Component {
       <Suspense fallback={<Loading />}>
         <Lottie
           animationData={defaultOptions.animationData}
-          loop={defaultOptions.loop}
+          aria-hidden="true"
+          autoplay={
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          }
+          loop={false}
         />
       </Suspense>
     );

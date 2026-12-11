@@ -46,7 +46,7 @@
 }
 
 .header li a:hover,
-.header .menu-btn:hover {
+.header .menu-icon:hover {
   background-color: $headerHoverBG;
 }
 
@@ -73,12 +73,15 @@
 .header .menu {
   clear: both;
   max-height: 0;
+  visibility: hidden;
   transition: max-height 0.2s ease-out;
 }
 
 /* menu icon */
 
 .header .menu-icon {
+  border: 0;
+  background: transparent;
   cursor: pointer;
   display: inline-block;
   float: right;
@@ -132,28 +135,25 @@
 
 /* menu btn */
 
-.header .menu-btn {
-  display: none;
-}
-
-.header .menu-btn:checked ~ .menu {
+.header .menu-icon[aria-expanded="true"] ~ .menu {
   max-height: 486px;
+  visibility: visible;
 }
 
-.header .menu-btn:checked ~ .menu-icon .navicon {
+.header .menu-icon[aria-expanded="true"] .navicon {
   background: transparent !important;
 }
 
-.header .menu-btn:checked ~ .menu-icon .navicon:before {
+.header .menu-icon[aria-expanded="true"] .navicon:before {
   transform: rotate(-45deg);
 }
 
-.header .menu-btn:checked ~ .menu-icon .navicon:after {
+.header .menu-icon[aria-expanded="true"] .navicon:after {
   transform: rotate(45deg);
 }
 
-.header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:before,
-.header .menu-btn:checked ~ .menu-icon:not(.steps) .navicon:after {
+.header .menu-icon[aria-expanded="true"]:not(.steps) .navicon:before,
+.header .menu-icon[aria-expanded="true"]:not(.steps) .navicon:after {
   top: 0;
 }
 
@@ -170,6 +170,7 @@
   }
   .header .menu {
     max-height: none;
+    visibility: visible;
   }
   .header .menu-icon {
     display: none;
@@ -179,4 +180,12 @@
   .header {
     font-size: 12px;
   }
+}
+
+.header .theme-control {
+  padding: 12px 20px;
+}
+
+.header .menu a:focus-visible {
+  outline-offset: -3px;
 }
