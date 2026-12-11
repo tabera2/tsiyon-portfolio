@@ -2,6 +2,10 @@
 
 This portfolio presents my software engineering experience, education, technical skills, and personal projects.
 
+## Live Demo
+
+[View the live portfolio](https://tabera2.github.io/tsiyon-portfolio/)
+
 ## Run locally
 
 Use Node.js 22 and run:
